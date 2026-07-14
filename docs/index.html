@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script>
   document.documentElement.classList.add('js');
-  try { var t = localStorage.getItem('crux-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  try { var t = localStorage.getItem('crux-theme'); if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark'; if (t) document.documentElement.dataset.theme = t; } catch (e) {}
 </script>
 <title>Crux — bouldering &amp; climbing gym</title>
 <meta name="description" content="Crux is a bouldering yard in an old basalt works: 14 metres of wall, a fresh set every Tuesday, and mats that forgive everything. No ropes, no experience, no ego." />
@@ -17,8 +17,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="/crux/assets/index-BuCbLNbb.js"></script>
-  <link rel="stylesheet" crossorigin href="/crux/assets/index-Bahk7j8c.css">
+  <script type="module" crossorigin src="/crux/assets/index-CsZa3zJ_.js"></script>
+  <link rel="stylesheet" crossorigin href="/crux/assets/index-B7i03Miq.css">
 </head>
 <body>
 <div class="film" aria-hidden="true"></div>
@@ -39,7 +39,7 @@
     <a href="#community">Community</a>
     <a href="./guide/">Guide</a>
     <a class="nav-cta" href="#join">Join</a>
-    <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle light / dark">
+    <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Dark mode" title="Toggle light / dark">
       <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>
       <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
     </button>

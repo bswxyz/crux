@@ -16,7 +16,6 @@ const themeMeta = document.querySelector('meta[name="theme-color"]');
 const syncTheme = (): void => {
   const dark = root.dataset.theme === 'dark';
   themeBtn?.setAttribute('aria-pressed', String(dark));
-  themeBtn?.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   themeMeta?.setAttribute('content', dark ? '#14171c' : '#f3f1ec');
 };
 syncTheme();
