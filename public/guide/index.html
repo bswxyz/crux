@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('crux-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<title>How Crux was built — Parable build guide</title>
+<meta name="description" content="A build guide for Crux: the idea, the Vite + TypeScript stack, the trace-a-route SVG wall, the details that matter, and how to ship it on GitHub Pages." />
+<meta name="robots" content="index,follow" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ease: cubic-bezier(.17, .89, .32, 1.01);
+    --hold: #ff6a3d;
+    --font-d: "Archivo Black", Impact, sans-serif;
+    --font-b: "Inter", system-ui, sans-serif;
+    --font-m: "Martian Mono", ui-monospace, monospace;
+  }
+  :root[data-theme="light"] {
+    --bg: #f3f1ec; --panel: #faf8f4; --ink: #14171c; --dim: #474d56; --faint: #5f646c;
+    --line: rgba(20, 23, 28, .14); --line-2: rgba(20, 23, 28, .07); --accent: #bb3d12;
+  }
+  :root[data-theme="dark"] {
+    --bg: #14171c; --panel: #1b2026; --ink: #f3f1ec; --dim: #b6bac1; --faint: #82868e;
+    --line: rgba(243, 241, 236, .13); --line-2: rgba(243, 241, 236, .06); --accent: #ff6a3d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font-family: var(--font-b); font-size: clamp(15px, 1vw + 13px, 17px); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .mono { font-family: var(--font-m); font-variant-ligatures: none; }
+  .film {
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .85;
+    background:
+      radial-gradient(110% 70% at 12% -8%, color-mix(in oklab, var(--hold) 9%, transparent), transparent 58%),
+      radial-gradient(90% 90% at 95% 108%, color-mix(in oklab, #6a3b2a 22%, transparent), transparent 62%);
+  }
+  .doc { position: relative; z-index: 1; width: min(100% - 2.4rem, 820px); margin: 2rem auto 5rem; }
+  .doc-back { display: inline-flex; align-items: center; gap: .4rem; color: var(--dim); text-decoration: none; font-size: .86rem; margin-bottom: 1.6rem; }
+  .doc-back:hover { color: var(--ink); }
+  .eyebrow { color: var(--accent); font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 .6rem; font-family: var(--font-m); }
+  h1 { font-family: var(--font-d); font-weight: 400; font-size: clamp(1.9rem, 5vw, 3rem); line-height: 1.05; margin: .3rem 0; text-transform: uppercase; }
+  h2 { font-family: var(--font-d); font-weight: 400; font-size: clamp(1.15rem, 3vw, 1.5rem); margin: 2.6rem 0 .6rem; text-transform: uppercase; }
+  .lede { color: var(--dim); margin-bottom: 2.2rem; font-size: 1.05rem; }
+  p { color: var(--dim); margin: .7rem 0; }
+  p strong, li strong { color: var(--ink); font-weight: 600; }
+  ul { color: var(--dim); padding-left: 1.1rem; margin: .7rem 0; }
+  li { margin: .4rem 0; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; overflow-x: auto; margin: 1rem 0; }
+  code { font-family: var(--font-m); font-size: .8rem; }
+  pre code { color: var(--ink); line-height: 1.6; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.2rem 0; }
+  .tag-row span { font-family: var(--font-m); font-size: .7rem; padding: .3rem .6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); }
+  .callout { border-left: 3px solid var(--hold); background: color-mix(in oklab, var(--hold) 6%, transparent); padding: .9rem 1.1rem; border-radius: 0 10px 10px 0; margin: 1.4rem 0; }
+  .callout p { margin: 0; color: var(--ink); }
+  a { color: var(--accent); }
+  :where(a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+<div class="film" aria-hidden="true"></div>
+<main class="doc">
+  <a class="doc-back" href="../">← Back to Crux</a>
+  <p class="eyebrow">[ Parable build guide ]</p>
+  <h1>How Crux was built</h1>
+  <p class="lede">A bouldering gym whose hero is the wall itself: an inline-SVG spread of
+    coloured holds where picking a problem <strong>traces its line, mat to top-out</strong> —
+    each hold latching on in climbing order while everyone else's holds fall back into the plywood.</p>
+
+  <div class="tag-row">
+    <span>vite + typescript</span><span>inline SVG — no images</span><span>Archivo Black / Inter / Martian Mono</span><span>light + dark</span><span>reduced-motion aware</span>
+  </div>
+
+  <h2>The idea</h2>
+  <p>Every climbing gym website shows you a photo of a wall. None of them show you what a
+    <em>problem</em> is — the thing climbers actually talk about: a specific line of specific
+    holds, with a grade, a setter and an opinion. So the hero here is a wall you can read.
+    Five of this week's problems live on it, V0 to V7. Tap one and the wall answers the way a
+    friend pointing from the mat would: <strong>these holds, in this order, that one's the
+    finish</strong>.</p>
+
+  <h2>The stack</h2>
+  <p>Vite with vanilla TypeScript — no framework. The wall is hand-placed SVG in
+    <code>index.html</code>: hold positions are markup, not data, so the page is complete and
+    fully coloured even before JavaScript arrives. TypeScript reads the DOM to learn the routes
+    (<code>data-route</code>, <code>data-step</code>, <code>data-x/y</code> on each hold) and
+    carries only the beta — names, grades, setters. Type is Archivo Black for the shouty
+    tape-label headings, Inter for body, Martian Mono for grades, times and everything a setter
+    would write on masking tape.</p>
+
+  <h2>Signature technique — the trace</h2>
+  <p>Selecting a problem does three things: builds one <code>&lt;path&gt;</code> through the
+    hold centres, animates it with the classic dash-offset trick, and staggers a
+    <code>latch</code> animation across the holds with a per-hold CSS custom property. The
+    line and the holds resolve together because both run off the same 130&nbsp;ms step.</p>
+  <pre><code>// src/wall.ts — the line, drawn mat to top-out
+const d = seq.map((h, i) =&gt; `${i === 0 ? 'M' : 'L'}${h.x} ${h.y}`).join(' ');
+this.path.setAttribute('d', d);
+this.path.style.stroke = `var(--r-${id})`;
+
+const len = this.path.getTotalLength();
+this.path.style.strokeDasharray = String(len);
+this.path.style.strokeDashoffset = String(len);
+void this.path.getBoundingClientRect();          // restart cleanly
+this.path.style.transition = `stroke-dashoffset ${seq.length * STEP_MS}ms linear`;
+requestAnimationFrame(() =&gt; { this.path.style.strokeDashoffset = '0'; });
+
+seq.forEach((h, i) =&gt; {
+  h.el.style.setProperty('--d', `${i * STEP_MS}ms`);  // stagger the latch
+  h.el.classList.add('is-on');
+});</code></pre>
+  <p>The latch itself is pure CSS — an overshoot keyframe on a custom cubic-bezier we named
+    <strong>the dyno</strong> (<code>cubic-bezier(.26, 1.45, .42, 1)</code>): scale to 1.25,
+    settle to 1, delayed per hold by <code>var(--d)</code>. Dimming is one selector:
+    <code>.wall.is-tracing .hold:not(.is-on)</code> drops to 13% opacity, which is what makes
+    the traced line pop without touching a single other element.</p>
+
+  <h2>Details that matter</h2>
+  <ul>
+    <li><strong>The wall works without JS.</strong> Hold positions are static SVG markup, all
+      holds rendered in full colour — no script, no blank hero. JS only adds the tracing.</li>
+    <li><strong>Reduced motion is honest.</strong> Under <code>prefers-reduced-motion</code>,
+      selecting a problem still highlights its holds and draws its full line — one static
+      frame, no sequential animation, no dash transition.</li>
+    <li><strong>Keyboard first.</strong> The picker is real buttons with
+      <code>aria-pressed</code>, plus arrow-key roving; the beta readout is an
+      <code>aria-live</code> region so screen readers hear the route change.</li>
+    <li><strong>Start and finish read like tape.</strong> The first and last hold of a traced
+      problem get a dashed ink ring — the same convention real setters use on real walls.</li>
+    <li><strong>One source of truth.</strong> Hold coordinates live only in the SVG; the
+      TypeScript never duplicates a position. Route colours are CSS custom properties, so
+      both themes and the picker dots share them for free.</li>
+  </ul>
+
+  <div class="callout"><p>The join form is a demo — it validates and confirms in place but sends
+    nothing. Wire it to your own endpoint (Formspree, a serverless function, your CRM) before
+    taking real sign-ups.</p></div>
+
+  <h2>Ship it on GitHub Pages</h2>
+  <p>The Vite config sets <code>base: '/crux/'</code> and builds into <code>docs/</code>, which
+    is one of the two folders GitHub Pages can serve straight from a branch.</p>
+  <pre><code>npm run build          # tsc --noEmit && vite build → docs/
+git add -A && git commit -m "build"
+gh repo create bswxyz/crux --public --source . --push
+gh api --method POST /repos/bswxyz/crux/pages \
+  -f 'source[branch]=main' -f 'source[path]=/docs'</code></pre>
+  <p>An empty <code>public/.nojekyll</code> is copied into <code>docs/</code> so Pages serves
+    the Vite output as-is, and every asset URL resolves under the <code>/crux/</code> base.</p>
+
+  <a class="doc-back" href="../" style="margin-top:2.6rem">← Back to Crux</a>
+</main>
+</body>
+</html>

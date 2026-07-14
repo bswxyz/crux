@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>
+  document.documentElement.classList.add('js');
+  try { var t = localStorage.getItem('crux-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<title>Crux — bouldering &amp; climbing gym</title>
+<meta name="description" content="Crux is a bouldering yard in an old basalt works: 14 metres of wall, a fresh set every Tuesday, and mats that forgive everything. No ropes, no experience, no ego." />
+<meta name="theme-color" content="#f3f1ec" />
+<meta name="color-scheme" content="light dark" />
+<meta property="og:title" content="Crux — bouldering &amp; climbing gym" />
+<meta property="og:description" content="14 metres of wall, a fresh set every Tuesday, and mats that forgive everything. First-timers welcome daily." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 4 L28 22 Q29.5 26 25 27 L7 27 Q2.5 26 4 22 Z' fill='%23ff6a3d'/%3E%3Ccircle cx='16' cy='20' r='3' fill='%2314171c'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=Martian+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="film" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <a class="brand" href="./" aria-label="Crux home">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <path d="M16 4 L28 22 Q29.5 26 25 27 L7 27 Q2.5 26 4 22 Z" fill="currentColor"/>
+      <circle cx="16" cy="20" r="3" fill="var(--bg)"/>
+    </svg>
+    <span class="brand-word">Crux</span>
+  </a>
+  <nav class="nav-links" aria-label="Primary">
+    <a href="#problems">Problems</a>
+    <a href="#membership">Membership</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#community">Community</a>
+    <a href="./guide/">Guide</a>
+    <a class="nav-cta" href="#join">Join</a>
+    <button id="themeBtn" class="theme-btn" type="button" aria-pressed="false" aria-label="Switch to dark mode" title="Toggle light / dark">
+      <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><g stroke-linecap="round"><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></g></svg>
+      <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ hero — the trace-a-route wall ============ -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow mono">[ Basalt Yard, Sheffield · 14 m of wall · est. 2019 ]</p>
+        <h1 id="hero-title" class="hero-title">
+          <span class="line"><span>Come fall</span></span>
+          <span class="line"><span>with <em>us</em>.</span></span>
+        </h1>
+        <p class="hero-sub">Crux is a bouldering yard in an old basalt works: fresh problems every
+          Tuesday, mats that forgive everything, and chalk by the door. No ropes, no experience,
+          no ego required — falling is the sport, landing is the skill.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#problems">See this week's set</a>
+          <a class="btn btn-ghost" href="#join">First time? Start here →</a>
+        </div>
+        <dl class="hero-facts">
+          <div><dt class="mono">Problems up</dt><dd><span class="c-num" data-to="52">0</span></dd></div>
+          <div><dt class="mono">Fresh set</dt><dd>every&nbsp;Tue</dd></div>
+          <div><dt class="mono">Wall angle</dt><dd>15–45°</dd></div>
+        </dl>
+      </div>
+
+      <figure class="wall-fig" aria-labelledby="wall-cap">
+        <div class="wall" id="wall">
+          <svg class="wall-svg" viewBox="0 0 620 800" role="img"
+               aria-label="A bouldering wall studded with coloured holds. Five set problems, V0 to V7 — pick one below to trace its line.">
+            <!-- wall face -->
+            <rect class="wall-face" x="14" y="14" width="592" height="716" rx="18"/>
+            <!-- plywood seams -->
+            <g class="wall-seams" aria-hidden="true">
+              <line x1="310" y1="14" x2="310" y2="730"/>
+              <line x1="14" y1="252" x2="606" y2="252"/>
+              <line x1="14" y1="492" x2="606" y2="492"/>
+            </g>
+            <!-- t-nut grid -->
+            <defs>
+              <pattern id="tnuts" width="36" height="36" patternUnits="userSpaceOnUse" patternTransform="translate(10 10)">
+                <circle cx="4" cy="4" r="1.5" class="tnut"/>
+              </pattern>
+            </defs>
+            <rect x="14" y="14" width="592" height="716" rx="18" fill="url(#tnuts)"/>
+            <!-- the traced line (drawn by JS for the active problem) -->
+            <path id="routePath" class="route-path" fill="none" d=""/>
+
+            <!-- == holds — sundial · V0 · jugs == -->
+            <g class="hold" data-route="sundial" data-step="1" data-x="70" data-y="690" transform="translate(70 690)"><circle r="13"/></g>
+            <g class="hold" data-route="sundial" data-step="2" data-x="108" data-y="612" transform="translate(108 612)"><circle r="12"/></g>
+            <g class="hold" data-route="sundial" data-step="3" data-x="76" data-y="532" transform="translate(76 532)"><ellipse rx="14" ry="11"/></g>
+            <g class="hold" data-route="sundial" data-step="4" data-x="120" data-y="452" transform="translate(120 452)"><circle r="12"/></g>
+            <g class="hold" data-route="sundial" data-step="5" data-x="86" data-y="372" transform="translate(86 372)"><circle r="13"/></g>
+            <g class="hold" data-route="sundial" data-step="6" data-x="126" data-y="292" transform="translate(126 292)"><ellipse rx="13" ry="10"/></g>
+            <g class="hold" data-route="sundial" data-step="7" data-x="92" data-y="208" transform="translate(92 208)"><circle r="12"/></g>
+            <g class="hold" data-route="sundial" data-step="8" data-x="116" data-y="124" transform="translate(116 124)"><circle r="11"/></g>
+            <g class="hold" data-route="sundial" data-step="9" data-x="96" data-y="56" transform="translate(96 56)"><circle r="14"/></g>
+
+            <!-- == holds — chalkline · V2 == -->
+            <g class="hold" data-route="chalkline" data-step="1" data-x="182" data-y="696" transform="translate(182 696)"><circle r="9"/></g>
+            <g class="hold" data-route="chalkline" data-step="2" data-x="216" data-y="640" transform="translate(216 640)"><rect x="-9" y="-4.5" width="18" height="9" rx="3"/></g>
+            <g class="hold" data-route="chalkline" data-step="3" data-x="242" data-y="562" transform="translate(242 562)"><circle r="8"/></g>
+            <g class="hold" data-route="chalkline" data-step="4" data-x="172" data-y="506" transform="translate(172 506)"><circle r="9"/></g>
+            <g class="hold" data-route="chalkline" data-step="5" data-x="226" data-y="432" transform="translate(226 432)"><rect x="-8" y="-4.5" width="16" height="9" rx="3"/></g>
+            <g class="hold" data-route="chalkline" data-step="6" data-x="186" data-y="352" transform="translate(186 352)"><circle r="8"/></g>
+            <g class="hold" data-route="chalkline" data-step="7" data-x="246" data-y="276" transform="translate(246 276)"><rect x="-9" y="-4" width="18" height="8" rx="3"/></g>
+            <g class="hold" data-route="chalkline" data-step="8" data-x="208" data-y="186" transform="translate(208 186)"><circle r="9"/></g>
+            <g class="hold" data-route="chalkline" data-step="9" data-x="230" data-y="88" transform="translate(230 88)"><circle r="10"/></g>
+
+            <!-- == holds — ember · V4 · the dyno lives between 5 and 6 == -->
+            <g class="hold" data-route="ember" data-step="1" data-x="300" data-y="704" transform="translate(300 704)"><circle r="9"/></g>
+            <g class="hold" data-route="ember" data-step="2" data-x="346" data-y="650" transform="translate(346 650)"><rect x="-8" y="-4" width="16" height="8" rx="3"/></g>
+            <g class="hold" data-route="ember" data-step="3" data-x="292" data-y="586" transform="translate(292 586)"><circle r="8"/></g>
+            <g class="hold" data-route="ember" data-step="4" data-x="350" data-y="520" transform="translate(350 520)"><circle r="8"/></g>
+            <g class="hold" data-route="ember" data-step="5" data-x="312" data-y="456" transform="translate(312 456)"><rect x="-9" y="-4" width="18" height="8" rx="3"/></g>
+            <g class="hold" data-route="ember" data-step="6" data-x="332" data-y="300" transform="translate(332 300)"><circle r="10"/></g>
+            <g class="hold" data-route="ember" data-step="7" data-x="286" data-y="226" transform="translate(286 226)"><rect x="-7" y="-4" width="14" height="8" rx="3"/></g>
+            <g class="hold" data-route="ember" data-step="8" data-x="356" data-y="152" transform="translate(356 152)"><circle r="8"/></g>
+            <g class="hold" data-route="ember" data-step="9" data-x="322" data-y="62" transform="translate(322 62)"><circle r="11"/></g>
+
+            <!-- == holds — arete · V5 · pinches == -->
+            <g class="hold" data-route="arete" data-step="1" data-x="400" data-y="690" transform="translate(400 690)"><rect x="-4.5" y="-10" width="9" height="20" rx="3.5" transform="rotate(18)"/></g>
+            <g class="hold" data-route="arete" data-step="2" data-x="446" data-y="632" transform="translate(446 632)"><rect x="-4.5" y="-10" width="9" height="20" rx="3.5" transform="rotate(-14)"/></g>
+            <g class="hold" data-route="arete" data-step="3" data-x="396" data-y="560" transform="translate(396 560)"><rect x="-4.5" y="-9" width="9" height="18" rx="3.5" transform="rotate(22)"/></g>
+            <g class="hold" data-route="arete" data-step="4" data-x="450" data-y="500" transform="translate(450 500)"><rect x="-4.5" y="-10" width="9" height="20" rx="3.5" transform="rotate(-10)"/></g>
+            <g class="hold" data-route="arete" data-step="5" data-x="406" data-y="436" transform="translate(406 436)"><rect x="-4.5" y="-9" width="9" height="18" rx="3.5" transform="rotate(16)"/></g>
+            <g class="hold" data-route="arete" data-step="6" data-x="456" data-y="366" transform="translate(456 366)"><rect x="-4.5" y="-10" width="9" height="20" rx="3.5" transform="rotate(-20)"/></g>
+            <g class="hold" data-route="arete" data-step="7" data-x="412" data-y="292" transform="translate(412 292)"><rect x="-4.5" y="-9" width="9" height="18" rx="3.5" transform="rotate(12)"/></g>
+            <g class="hold" data-route="arete" data-step="8" data-x="462" data-y="218" transform="translate(462 218)"><rect x="-4.5" y="-10" width="9" height="20" rx="3.5" transform="rotate(-16)"/></g>
+            <g class="hold" data-route="arete" data-step="9" data-x="418" data-y="142" transform="translate(418 142)"><rect x="-4.5" y="-9" width="9" height="18" rx="3.5" transform="rotate(20)"/></g>
+            <g class="hold" data-route="arete" data-step="10" data-x="446" data-y="64" transform="translate(446 64)"><circle r="9"/></g>
+
+            <!-- == holds — crux · V7 · crimps the width of a coin == -->
+            <g class="hold" data-route="crux" data-step="1" data-x="506" data-y="700" transform="translate(506 700)"><rect x="-7" y="-3" width="14" height="6" rx="2.5"/></g>
+            <g class="hold" data-route="crux" data-step="2" data-x="556" data-y="646" transform="translate(556 646)"><circle r="5"/></g>
+            <g class="hold" data-route="crux" data-step="3" data-x="516" data-y="582" transform="translate(516 582)"><rect x="-6.5" y="-2.5" width="13" height="5" rx="2"/></g>
+            <g class="hold" data-route="crux" data-step="4" data-x="560" data-y="512" transform="translate(560 512)"><circle r="5"/></g>
+            <g class="hold" data-route="crux" data-step="5" data-x="522" data-y="446" transform="translate(522 446)"><rect x="-7" y="-2.5" width="14" height="5" rx="2"/></g>
+            <g class="hold" data-route="crux" data-step="6" data-x="566" data-y="376" transform="translate(566 376)"><circle r="5"/></g>
+            <g class="hold" data-route="crux" data-step="7" data-x="528" data-y="306" transform="translate(528 306)"><rect x="-6.5" y="-2.5" width="13" height="5" rx="2"/></g>
+            <g class="hold" data-route="crux" data-step="8" data-x="572" data-y="236" transform="translate(572 236)"><circle r="5"/></g>
+            <g class="hold" data-route="crux" data-step="9" data-x="534" data-y="166" transform="translate(534 166)"><rect x="-7" y="-2.5" width="14" height="5" rx="2"/></g>
+            <g class="hold" data-route="crux" data-step="10" data-x="556" data-y="92" transform="translate(556 92)"><circle r="7"/></g>
+
+            <!-- spare holds — other people's projects -->
+            <g class="hold hold--spare" transform="translate(265 372)"><circle r="7"/></g>
+            <g class="hold hold--spare" transform="translate(372 412)"><rect x="-6" y="-3.5" width="12" height="7" rx="2.5"/></g>
+            <g class="hold hold--spare" transform="translate(480 304)"><circle r="6"/></g>
+            <g class="hold hold--spare" transform="translate(160 152)"><rect x="-6" y="-3.5" width="12" height="7" rx="2.5"/></g>
+            <g class="hold hold--spare" transform="translate(268 142)"><circle r="6"/></g>
+            <g class="hold hold--spare" transform="translate(486 604)"><circle r="7"/></g>
+            <g class="hold hold--spare" transform="translate(56 262)"><rect x="-6" y="-3.5" width="12" height="7" rx="2.5"/></g>
+
+            <!-- crash pads -->
+            <g class="mats" aria-hidden="true">
+              <rect x="4" y="742" width="612" height="44" rx="12"/>
+              <line x1="212" y1="746" x2="212" y2="782"/>
+              <line x1="410" y1="746" x2="410" y2="782"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="route-picker" role="group" aria-label="Trace a problem on the wall" id="routePicker">
+          <button class="rp-btn is-active" type="button" data-trace="" aria-pressed="true">
+            <span class="rp-dot rp-dot--all" aria-hidden="true"></span>All holds
+          </button>
+          <button class="rp-btn" type="button" data-trace="sundial" aria-pressed="false">
+            <span class="rp-dot" style="--dot: var(--r-sundial)" aria-hidden="true"></span>Sundial <span class="rp-grade mono">V0</span>
+          </button>
+          <button class="rp-btn" type="button" data-trace="chalkline" aria-pressed="false">
+            <span class="rp-dot" style="--dot: var(--r-chalkline)" aria-hidden="true"></span>Chalk Line <span class="rp-grade mono">V2</span>
+          </button>
+          <button class="rp-btn" type="button" data-trace="ember" aria-pressed="false">
+            <span class="rp-dot" style="--dot: var(--r-ember)" aria-hidden="true"></span>Ember <span class="rp-grade mono">V4</span>
+          </button>
+          <button class="rp-btn" type="button" data-trace="arete" aria-pressed="false">
+            <span class="rp-dot" style="--dot: var(--r-arete)" aria-hidden="true"></span>Basalt Arête <span class="rp-grade mono">V5</span>
+          </button>
+          <button class="rp-btn" type="button" data-trace="crux" aria-pressed="false">
+            <span class="rp-dot" style="--dot: var(--r-crux)" aria-hidden="true"></span>The Crux <span class="rp-grade mono">V7</span>
+          </button>
+        </div>
+        <p class="wall-beta mono" id="wallBeta" aria-live="polite">Every hold on the wall. Pick a problem to trace its line, mat to top-out.</p>
+
+        <figcaption id="wall-cap" class="wall-cap mono">
+          <span>SET 27 — week of 6 July</span>
+          <span>setters: Priya · Moss · Deniz</span>
+        </figcaption>
+      </figure>
+    </div>
+    <p class="hero-scroll mono" aria-hidden="true">scroll — chalk up first</p>
+  </section>
+
+  <!-- ============ route board ============ -->
+  <section id="problems" class="board">
+    <span class="wm" aria-hidden="true">BETA</span>
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ The route board ]</p>
+        <h2 class="reveal">Fresh lines every Tuesday.</h2>
+        <p class="lede reveal">The set rotates one wall at a time, so your project survives long
+          enough to go down. Colour is the problem, tag is the grade. Beta is free — ask literally
+          anyone.</p>
+      </div>
+
+      <div class="grade-filter" role="group" aria-label="Filter problems by grade" id="gradeFilter">
+        <button class="gf-btn is-active" type="button" data-band="all" aria-pressed="true">All grades</button>
+        <button class="gf-btn" type="button" data-band="v0" aria-pressed="false">V0–V2</button>
+        <button class="gf-btn" type="button" data-band="v3" aria-pressed="false">V3–V5</button>
+        <button class="gf-btn" type="button" data-band="v6" aria-pressed="false">V6+</button>
+      </div>
+      <p class="board-count mono" id="boardCount" aria-live="polite">8 problems shown</p>
+
+      <div class="problem-grid" id="problemGrid">
+        <article class="problem reveal" data-grade="0">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: var(--r-sundial)" aria-hidden="true"></span>
+            <h3>Sundial</h3><span class="p-grade mono">V0</span>
+          </div>
+          <p class="p-spec mono">9 moves · set by Priya · main wall</p>
+          <p class="p-note">Big friendly jugs the whole way up. Your first-ever problem probably lives here.</p>
+          <button class="p-trace" type="button" data-trace="sundial">Trace this line ↑</button>
+        </article>
+
+        <article class="problem reveal" data-grade="1">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: #b98a3f" aria-hidden="true"></span>
+            <h3>Flapjack</h3><span class="p-grade mono">V1</span>
+          </div>
+          <p class="p-spec mono">8 moves · set by Deniz · slab wall</p>
+          <p class="p-note">Slabby and kind. Palms flat, feet quiet, trust the friction more than you want to.</p>
+          <span class="p-where mono">far wall — come see it</span>
+        </article>
+
+        <article class="problem reveal" data-grade="2">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: var(--r-chalkline)" aria-hidden="true"></span>
+            <h3>Chalk Line</h3><span class="p-grade mono">V2</span>
+          </div>
+          <p class="p-spec mono">9 moves · set by Moss · main wall</p>
+          <p class="p-note">The traverse at half-height teaches you feet. The holds are better than they look.</p>
+          <button class="p-trace" type="button" data-trace="chalkline">Trace this line ↑</button>
+        </article>
+
+        <article class="problem reveal" data-grade="3">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: #6f8c5a" aria-hidden="true"></span>
+            <h3>Slab Ritual</h3><span class="p-grade mono">V3</span>
+          </div>
+          <p class="p-spec mono">7 moves · set by Priya · slab wall</p>
+          <p class="p-note">No pulling your way out of this one. Balance is the whole problem, start to finish.</p>
+          <span class="p-where mono">far wall — come see it</span>
+        </article>
+
+        <article class="problem reveal" data-grade="4">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: var(--r-ember)" aria-hidden="true"></span>
+            <h3>Ember</h3><span class="p-grade mono">V4</span>
+          </div>
+          <p class="p-spec mono">9 moves · set by Priya · main wall</p>
+          <p class="p-note">One committing dyno mid-wall. Miss it, laugh, chalk up, pull back on.</p>
+          <button class="p-trace" type="button" data-trace="ember">Trace this line ↑</button>
+        </article>
+
+        <article class="problem reveal" data-grade="5">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: var(--r-arete)" aria-hidden="true"></span>
+            <h3>Basalt Arête</h3><span class="p-grade mono">V5</span>
+          </div>
+          <p class="p-spec mono">10 moves · set by Deniz · main wall</p>
+          <p class="p-note">Squeeze the seam and climb the edge. Body tension from mat to top-out.</p>
+          <button class="p-trace" type="button" data-trace="arete">Trace this line ↑</button>
+        </article>
+
+        <article class="problem reveal" data-grade="6">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: #4a6b8a" aria-hidden="true"></span>
+            <h3>Undertow</h3><span class="p-grade mono">V6</span>
+          </div>
+          <p class="p-spec mono">8 moves · set by Moss · roof</p>
+          <p class="p-note">Roof climbing for people who like being upside down and lied to about rests.</p>
+          <span class="p-where mono">the roof — mind your head</span>
+        </article>
+
+        <article class="problem reveal" data-grade="7">
+          <div class="p-top">
+            <span class="p-chip" style="--pc: var(--r-crux)" aria-hidden="true"></span>
+            <h3>The Crux</h3><span class="p-grade mono">V7</span>
+          </div>
+          <p class="p-spec mono">10 moves · set by Moss · main wall</p>
+          <p class="p-note">Crimps the width of a two-pence piece. The gym's name, earned one pad at a time.</p>
+          <button class="p-trace" type="button" data-trace="crux">Trace this line ↑</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ membership ============ -->
+  <section id="membership" class="pricing">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ Membership ]</p>
+        <h2 class="reveal">Pay for the wall, not the vibes.</h2>
+        <p class="lede reveal">Every option includes mats, warm-up area and chalk from the communal
+          bucket. Shoe hire is £4 — free your first visit, because first times are hard enough.</p>
+      </div>
+
+      <div class="price-grid">
+        <article class="price reveal">
+          <h3>Drop-in</h3>
+          <p class="price-amt"><span class="mono price-cur">£</span>14<span class="price-per mono">/day</span></p>
+          <ul class="price-list">
+            <li>All day, in and out as you like</li>
+            <li>Mats, chalk &amp; warm-up area</li>
+            <li>Shoe hire £4 — free first visit</li>
+            <li>Back within 7 days? £10</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#join">Climb today</a>
+        </article>
+
+        <article class="price price--hot reveal">
+          <p class="price-tag mono">most climbed</p>
+          <h3>Monthly</h3>
+          <p class="price-amt"><span class="mono price-cur">£</span>55<span class="price-per mono">/mo</span></p>
+          <ul class="price-list">
+            <li>Unlimited climbing, 07:00–22:30</li>
+            <li>Every class included</li>
+            <li>One guest pass a month</li>
+            <li>Freeze any month, free, no forms</li>
+          </ul>
+          <a class="btn btn-primary btn-block" href="#join">Join monthly</a>
+        </article>
+
+        <article class="price reveal">
+          <h3>Punch card</h3>
+          <p class="price-amt"><span class="mono price-cur">£</span>110<span class="price-per mono">/10 visits</span></p>
+          <ul class="price-list">
+            <li>Never expires</li>
+            <li>Shareable with a mate</li>
+            <li>Shoe hire included</li>
+            <li>For the occasionally stoked</li>
+          </ul>
+          <a class="btn btn-ghost btn-block" href="#join">Grab a card</a>
+        </article>
+      </div>
+      <p class="price-fine mono reveal">Under-18s climb half price with a signed-up adult. Students knock £8 off monthly.</p>
+    </div>
+  </section>
+
+  <!-- ============ schedule ============ -->
+  <section id="schedule" class="schedule">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ The week ]</p>
+        <h2 class="reveal">The wall keeps hours.</h2>
+        <p class="lede reveal">Open 07:00–22:30, every day. Sessions are included with monthly
+          membership, £6 on a drop-in — and First Timers' Hour is free, gear and all.</p>
+      </div>
+
+      <div class="sched-scroll reveal" role="region" aria-label="Weekly class schedule, scrollable" tabindex="0">
+        <table class="sched">
+          <thead>
+            <tr><th scope="col">Day</th><th scope="col">Session</th><th scope="col">Time</th><th scope="col">Who it's for</th></tr>
+          </thead>
+          <tbody>
+            <tr class="sched--free">
+              <th scope="row">Mon</th><td>First Timers' Hour</td><td class="mono">18:30–19:30</td>
+              <td>Never climbed. Gear, intro and encouragement included — free.</td>
+            </tr>
+            <tr>
+              <th scope="row">Tue</th><td>Fresh Set</td><td class="mono">from 17:00</td>
+              <td>Everyone. New problems go up; setters take requests and heckling.</td>
+            </tr>
+            <tr>
+              <th scope="row">Wed</th><td>Technique Lab</td><td class="mono">18:00–19:30</td>
+              <td>V1 and up. Silent feet, drop knees, absolutely no campusing.</td>
+            </tr>
+            <tr>
+              <th scope="row">Thu</th><td>Strength &amp; Hang</td><td class="mono">19:00–20:30</td>
+              <td>V3 and up. Fingerboard and core. Ego stays in the lobby.</td>
+            </tr>
+            <tr>
+              <th scope="row">Fri</th><td>Community Night</td><td class="mono">from 18:00</td>
+              <td>Everyone. Projects, pizza, somebody's questionable playlist.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sat</th><td>Youth Squad</td><td class="mono">10:00–12:00</td>
+              <td>Ages 8–15. Patient coaches, padded everything.</td>
+            </tr>
+            <tr>
+              <th scope="row">Sun</th><td>Slow Sunday</td><td class="mono">16:00–17:00</td>
+              <td>Wrecked forearms. Stretch and cool-down — bring the ache.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ community ============ -->
+  <section id="community" class="community">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker mono reveal">[ Community ]</p>
+        <h2 class="reveal">Nobody sends alone.</h2>
+        <p class="lede reveal">Bouldering looks like a solo sport until you try it. Then it's three
+          strangers on the mat arguing about your left heel, and one of them is right.</p>
+      </div>
+
+      <div class="value-grid">
+        <article class="value reveal">
+          <h3>Beta is free</h3>
+          <p>Ask anyone how a problem goes and you'll get three answers and a demonstration.
+            That's not a nuisance — that's the sport.</p>
+        </article>
+        <article class="value reveal">
+          <h3>Spot your people</h3>
+          <p>We teach falling before we teach climbing. Cheer strangers on their projects.
+            Brush your holds. Move the pads back.</p>
+        </article>
+        <article class="value reveal">
+          <h3>Cake on send</h3>
+          <p>Top your long-term project and the café rings the bell. House rule: you cut,
+            everyone eats. The bell rang 312 times last year.</p>
+        </article>
+      </div>
+
+      <dl class="comm-stats reveal">
+        <div><dt class="mono">Members</dt><dd><span class="c-num" data-to="1240">0</span></dd></div>
+        <div><dt class="mono">Problems set last year</dt><dd><span class="c-num" data-to="940">0</span></dd></div>
+        <div><dt class="mono">Bell rung</dt><dd><span class="c-num" data-to="312">0</span>×</dd></div>
+      </dl>
+
+      <div class="quote-grid">
+        <blockquote class="quote reveal">
+          <p>"I came for a birthday party and never left. Two years on, I'm still not over my
+            first V3."</p>
+          <footer class="mono">— Sam · climbing since 2024</footer>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>"Nobody told me falling would be the fun part."</p>
+          <footer class="mono">— Ines · V2 and stoked</footer>
+        </blockquote>
+        <blockquote class="quote reveal">
+          <p>"The setters remember your antistyle and set for it. Rude, honestly. Come anyway."</p>
+          <footer class="mono">— Kofi · V6 · bell rung twice</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ join ============ -->
+  <section id="join" class="join">
+    <div class="wrap join-grid">
+      <div class="join-info">
+        <p class="kicker kicker--hold mono reveal">[ Join ]</p>
+        <h2 class="reveal">Get on the wall.</h2>
+        <p class="join-sub reveal">Tell us where you're at and we'll sort the rest — your first
+          visit includes the intro, the shoes and an unreasonable amount of encouragement.
+          No contract, no sales call. Just chalk.</p>
+        <ul class="join-list mono">
+          <li>Intro session runs every evening</li>
+          <li>Under-18s climb with a signed-up adult</li>
+          <li>First flapjack is on the café</li>
+        </ul>
+      </div>
+      <div class="join-form reveal" aria-live="polite">
+        <form id="joinForm" novalidate>
+          <div class="field">
+            <label class="mono" for="jName">Name</label>
+            <input id="jName" name="name" type="text" required autocomplete="name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label class="mono" for="jEmail">Email</label>
+            <input id="jEmail" name="email" type="email" required autocomplete="email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label class="mono" for="jLevel">Where are you at?</label>
+            <select id="jLevel" name="level">
+              <option value="new">Never climbed — excellent</option>
+              <option value="v0">Climbed a bit · V0–V2</option>
+              <option value="v3">Comfortable · V3–V5</option>
+              <option value="v6">Chasing grades · V6+</option>
+            </select>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit">Save me a spot</button>
+          <p class="join-fine mono" id="joinFine">Demo form — nothing is sent. See the README.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-top">
+    <span class="foot-brand">Crux</span>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#problems">Problems</a><a href="#membership">Membership</a><a href="#schedule">Schedule</a><a href="#community">Community</a><a href="#join">Join</a><a href="./guide/">Guide</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom mono">
+    <span>© 2026 Crux — a design-showcase concept, not a real gym. Grades, prices and the bell are fiction.</span>
+    <span>Designed &amp; built by Parable · <a href="./guide/">How this was built →</a></span>
+  </div>
+</footer>
+
+<script type="module" src="./src/main.ts"></script>
+</body>
+</html>
